@@ -1,0 +1,41 @@
+#editor {
+    background: var(--eco-surface);
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--eco-border);
+}
+
+#editor-header {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--eco-border);
+    font-size: 0.85rem;
+    color: var(--accent2);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+#editor-header::before {
+    content: "●";
+    color: var(--accent2);
+    margin-right: 6px;
+    font-size: 0.7rem;
+}
+
+#editor-header:hover {
+    color: var(--accent);
+    text-shadow: 0 0 6px var(--accent2);
+}
+
+#editor-textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 12px;
+    color: var(--fg);
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 0.9rem;
+    resize: none;
+}

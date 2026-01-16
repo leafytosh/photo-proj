@@ -1,0 +1,82 @@
+/* Layout grid */
+body {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 48px 260px 1fr;
+    grid-template-rows: 1fr 24px;
+    height: 100vh;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Place main regions in the grid */
+#activity-bar {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+}
+
+#sidebar {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+}
+
+#editor {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+}
+
+#statusbar {
+    grid-column: 1 / 4;
+    grid-row: 2 / 3;
+}
+
+/* Eco glow utilities */
+.eco-glow {
+    box-shadow: 0 0 0px rgba(0, 255, 153, 0.0);
+    transition:
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.eco-glow:hover {
+    box-shadow: 0 0 10px rgba(0, 255, 153, 0.6);
+}
+
+/* Optional breathing glow */
+.eco-breathe {
+    animation: eco-breathe 4s ease-in-out infinite;
+}
+
+@keyframes eco-breathe {
+    0% {
+        box-shadow: 0 0 0px rgba(0, 255, 153, 0.0);
+    }
+    50% {
+        box-shadow: 0 0 14px rgba(0, 255, 153, 0.7);
+    }
+    100% {
+        box-shadow: 0 0 0px rgba(0, 255, 153, 0.0);
+    }
+}
+
+/* Simple fade-in effect for elements that want it */
+.fade-in {
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Utility */
+.hidden {
+    display: none;
+}

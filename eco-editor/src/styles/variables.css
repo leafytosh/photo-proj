@@ -1,0 +1,17 @@
+:root {
+    /* Core ecological palette */
+    --bg: #0d0f0d;
+    --fg: #e8f5e9;
+
+    /* Accents */
+    --accent: #4caf50;      /* eco green */
+    --accent2: #00ff99;     /* neon eco */
+
+    /* Surfaces */
+    --eco-dark: #0b1a0b;
+    --eco-panel: #122612;
+    --eco-surface: #1a331a;
+
+    /* Borders */
+    --eco-border: #1f3d1f;
+}

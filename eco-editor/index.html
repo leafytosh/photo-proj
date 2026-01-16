@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>eco-editor v1.1</title>
+
+    <!-- Global styles -->
+    <link rel="stylesheet" href="./src/styles/variables.css" />
+    <link rel="stylesheet" href="./src/styles/global.css" />
+
+    <!-- Component styles -->
+    <link rel="stylesheet" href="./src/components/SideBar/sidebar.css" />
+    <link rel="stylesheet" href="./src/components/ActivityBar/activityBar.css" />
+    <link rel="stylesheet" href="./src/components/Editor/editor.css" />
+    <link rel="stylesheet" href="./src/components/StatusBar/statusBar.css" />
+</head>
+
+<body>
+    <!-- Activity Bar -->
+    <div id="activity-bar"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar">
+        <div id="file-tree"></div>
+    </div>
+
+    <!-- Editor Pane -->
+    <div id="editor"></div>
+
+    <!-- Status Bar -->
+    <div id="statusbar">eco-editor • ecological mode</div>
+
+    <!-- App entry (single module script) -->
+    <script type="module">
+        import { commandRegistry } from "./src/core/cmdReg.js";
+        import { eventBus } from "./src/core/eventBus.js";
+        import { state } from "./src/core/state.js";
+
+        import { renderTree } from "./src/components/SideBar/tree.js";
+        import sidebar from "./src/components/SideBar/sidebar.js";
+        import activityBar from "./src/components/ActivityBar/activityBar.js";
+        import editor from "./src/components/Editor/editor.js";
+        import statusBar from "./src/components/StatusBar/statusBar.js";
+
+        console.log("eco-editor v1.1 loaded");
+
+        // Initialize core UI components
+        sidebar.init();
+        activityBar.init();
+        editor.init();
+        statusBar.init();
+
+        // Example command
+        commandRegistry.register("hello", () => {
+            console.log("Hello command ran!");
+            return { msg: "Hello from eco-editor" };
+        });
+
+        // Example event listener
+        eventBus.subscribe("hello", (data) => {
+            console.log("Event received:", data);
+        });
+
+        // Run test command once at startup
+        commandRegistry.run("hello");
+
+        // Save some state example
+        state.set("projectName", "eco-editor v1.1");
+
+        // Folder tree data (with v1.1 expansion)
+        const treeData = {
+            type: "folder",
+            name: "eco-editor",
+            children: [
+                {
+                    type: "folder",
+                    name: "src",
+                    children: [
+                        {
+                            type: "folder",
+                            name: "core",
+                            children: [
+                                { type: "file", name: "eventBus.js" },
+                                { type: "file", name: "cmdReg.js" },
+                                { type: "file", name: "state.js" }
+                            ]
+                        },
+                        {
+                            type: "folder",
+                            name: "styles",
+                            children: [
+                                { type: "file", name: "global.css" },
+                                { type: "file", name: "variables.css" }
+                            ]
+                        },
+                        {
+                            type: "folder",
+                            name: "components",
+                            children: [
+                                {
+                                    type: "folder",
+                                    name: "SideBar",
+                                    children: [
+                                        { type: "file", name: "tree.js" },
+                                        { type: "file", name: "sidebar.js" },
+                                        { type: "file", name: "sidebar.css" }
+                                    ]
+                                },
+                                {
+                                    type: "folder",
+                                    name: "ActivityBar",
+                                    children: [
+                                        { type: "file", name: "activityBar.js" },
+                                        { type: "file", name: "activityBar.css" }
+                                    ]
+                                },
+                                {
+                                    type: "folder",
+                                    name: "Editor",
+                                    children: [
+                                        { type: "file", name: "editor.js" },
+                                        { type: "file", name: "editor.css" }
+                                    ]
+                                },
+                                {
+                                    type: "folder",
+                                    name: "StatusBar",
+                                    children: [
+                                        { type: "file", name: "statusBar.js" },
+                                        { type: "file", name: "statusBar.css" }
+                                    ]
+                                }
+                            ]
+                        },
+
+                        // v1.1 extra structure
+                        {
+                            type: "folder",
+                            name: "utils",
+                            children: [
+                                { type: "file", name: "format.js" },
+                                { type: "file", name: "logger.js" },
+                                { type: "file", name: "debounce.js" },
+                                { type: "file", name: "uuid.js" }
+                            ]
+                        },
+                        {
+                            type: "folder",
+                            name: "themes",
+                            children: [
+                                { type: "file", name: "eco.css" },
+                                { type: "file", name: "neon.css" },
+                                { type: "file", name: "night.css" },
+                                { type: "file", name: "solar.css" }
+                            ]
+                        },
+                        {
+                            type: "folder",
+                            name: "services",
+                            children: [
+                                { type: "file", name: "storage.js" },
+                                { type: "file", name: "network.js" },
+                                { type: "file", name: "workspace.js" }
+                            ]
+                        },
+                        {
+                            type: "folder",
+                            name: "modules",
+                            children: [
+                                {
+                                    type: "folder",
+                                    name: "auth",
+                                    children: [
+                                        { type: "file", name: "login.js" },
+                                        { type: "file", name: "logout.js" },
+                                        { type: "file", name: "session.js" }
+                                    ]
+                                },
+                                {
+                                    type: "folder",
+                                    name: "editor",
+                                    children: [
+                                        { type: "file", name: "syntax.js" },
+                                        { type: "file", name: "highlighter.js" },
+                                        { type: "file", name: "tokenizer.js" }
+                                    ]
+                                },
+                                {
+                                    type: "folder",
+                                    name: "commands",
+                                    children: [
+                                        { type: "file", name: "palette.js" },
+                                        { type: "file", name: "registry.js" },
+                                        { type: "file", name: "shortcuts.js" }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            type: "folder",
+                            name: "extensions",
+                            children: [
+                                {
+                                    type: "folder",
+                                    name: "eco-linter",
+                                    children: [
+                                        { type: "file", name: "index.js" },
+                                        { type: "file", name: "rules.json" }
+                                    ]
+                                },
+                                {
+                                    type: "folder",
+                                    name: "eco-formatter",
+                                    children: [
+                                        { type: "file", name: "index.js" },
+                                        { type: "file", name: "config.json" }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+
+                // root-level files
+                { type: "file", name: "index.html" }
+            ]
+        };
+
+        // Render the tree
+        renderTree(treeData, document.getElementById("file-tree"));
+    </script>
+</body>
+</html>

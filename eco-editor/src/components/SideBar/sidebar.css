@@ -1,0 +1,36 @@
+#sidebar {
+    background: var(--eco-panel);
+    border-right: 1px solid var(--eco-border);
+    overflow-y: auto;
+    transition: all 0.25s ease;
+}
+
+/* File Tree */
+#file-tree {
+    padding: 10px;
+    font-size: 0.9rem;
+    color: var(--fg);
+}
+
+.folder {
+    cursor: pointer;
+    padding: 4px 0;
+    color: var(--accent);
+    user-select: none;
+}
+
+.folder:hover {
+    color: var(--accent2);
+}
+
+.file {
+    padding: 2px 0 2px 15px;
+    color: var(--fg);
+    opacity: 0.8;
+    user-select: none;
+}
+
+.file:hover {
+    opacity: 1;
+    color: var(--accent2);
+}
